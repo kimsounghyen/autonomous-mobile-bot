@@ -5,7 +5,7 @@ PC에서 수정하고 `git push`, 젯슨에서는 `git pull`만 하면 최신 �
 
 ![시스템 구성](docs/images/system_architecture.svg)
 
-**이어서 작업할 때는 [HANDOFF.md](HANDOFF.md)부터 읽으세요.** 최신 설계(배치 v4), 배선, 지금 상태, 다음 할 일이 있습니다. Claude가 지킬 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
+**이어서 작업할 때는 [HANDOFF.md](HANDOFF.md)부터 읽으세요.** 최신 설계(배치 v4), 배선, 지금 상태, 다음 할 일이 있습니다. 결정한 이유와 질문·답은 [docs/project_context.md](docs/project_context.md)에, Claude가 지킬 규칙은 [CLAUDE.md](CLAUDE.md)에 있습니다.
 
 ## 하드웨어 구성
 
