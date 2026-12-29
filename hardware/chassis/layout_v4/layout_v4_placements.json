@@ -1,0 +1,201 @@
+[
+ {
+  "key": "04_xl430_w250t",
+  "name": "L",
+  "group": "0_drive",
+  "rz": 0.0,
+  "rx": 0.0,
+  "t": [
+   0,
+   46.5,
+   33.0
+  ],
+  "skip": []
+ },
+ {
+  "key": "04_xl430_w250t",
+  "name": "R",
+  "group": "0_drive",
+  "rz": 0.0,
+  "rx": 180,
+  "t": [
+   0,
+   -46.5,
+   33.0
+  ],
+  "skip": []
+ },
+ {
+  "key": "05_tb3_wheel_isw01",
+  "name": "L",
+  "group": "0_drive",
+  "rz": 0.0,
+  "rx": 0.0,
+  "t": [
+   0,
+   65.5,
+   33.0
+  ],
+  "skip": []
+ },
+ {
+  "key": "05_tb3_wheel_isw01",
+  "name": "R",
+  "group": "0_drive",
+  "rz": 0.0,
+  "rx": 180,
+  "t": [
+   0,
+   -65.5,
+   33.0
+  ],
+  "skip": []
+ },
+ {
+  "key": "06_caster_fit0007",
+  "name": "front",
+  "group": "0_drive",
+  "rz": 0.0,
+  "rx": 0.0,
+  "t": [
+   72,
+   0,
+   20.5
+  ],
+  "skip": []
+ },
+ {
+  "key": "06_caster_fit0007",
+  "name": "rear",
+  "group": "0_drive",
+  "rz": 0.0,
+  "rx": 0.0,
+  "t": [
+   -72,
+   0,
+   20.5
+  ],
+  "skip": []
+ },
+ {
+  "key": "07_battery_3s_6000",
+  "name": "BAT",
+  "group": "1_power",
+  "rz": 180,
+  "rx": 0.0,
+  "t": [
+   68.5,
+   21.5,
+   53.25
+  ],
+  "skip": [
+   "BAT_wire",
+   "BAT_XT60",
+   "BAT_balance"
+  ]
+ },
+ {
+  "key": "09_c66_alarm",
+  "name": "BAT:C66",
+  "group": "1_power",
+  "rz": 180,
+  "rx": 0.0,
+  "t": [
+   60.0,
+   12.5,
+   84.25
+  ],
+  "skip": []
+ },
+ {
+  "key": "15_power_pcb_v1_2",
+  "name": "PCB",
+  "group": "1_power",
+  "rz": 180,
+  "rx": 45.0,
+  "t": [
+   48.2,
+   60.87,
+   65.16
+  ],
+  "skip": []
+ },
+ {
+  "key": "01_jetson_orin_nx_j401",
+  "name": "JET",
+  "group": "2_compute",
+  "rz": -90,
+  "rx": 0.0,
+  "t": [
+   -68.0,
+   50.0,
+   131.25
+  ],
+  "skip": []
+ },
+ {
+  "key": "02_openrb150",
+  "name": "RB",
+  "group": "2_compute",
+  "rz": 90,
+  "rx": 0.0,
+  "t": [
+   57.0,
+   -33.0,
+   133.25
+  ],
+  "skip": []
+ },
+ {
+  "key": "12_webcam_abko_apc850",
+  "name": "CAM",
+  "group": "2_compute",
+  "rz": 0.0,
+  "rx": 0.0,
+  "t": [
+   85.0,
+   0.0,
+   121.25
+  ],
+  "skip": []
+ },
+ {
+  "key": "16_imu_gy521",
+  "name": "IMU",
+  "group": "2_compute",
+  "rz": 90,
+  "rx": 0.0,
+  "t": [
+   30.0,
+   4.0,
+   133.25
+  ],
+  "skip": []
+ },
+ {
+  "key": "03_ydlidar_x4pro",
+  "name": "LID",
+  "group": "3_sensor",
+  "rz": 0.0,
+  "rx": 0.0,
+  "t": [
+   5.0,
+   0.0,
+   185.25
+  ],
+  "skip": []
+ },
+ {
+  "key": "13_lidar_usb_adapter",
+  "name": "ADP",
+  "group": "3_sensor",
+  "rz": 90,
+  "rx": 0.0,
+  "t": [
+   -11.0,
+   -62.0,
+   182.25
+  ],
+  "skip": []
+ }
+]
