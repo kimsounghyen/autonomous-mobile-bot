@@ -1,0 +1,45 @@
+
+# =====================================================================================
+# 공식 STEP 대체 형상 (STEP 파일을 이 폴더에 넣으면 그 STEP 을 대신 씀)
+# =====================================================================================
+def _jet_carrier():
+    P = "jetson_j401"
+    L, W, T = V(P, "pcb_l"), V(P, "pcb_w"), V(P, "pcb_t")
+    holes = [(V(P, "hole_x1"), V(P, "hole_y1")), (V(P, "hole_x2"), V(P, "hole_y1")), (V(P, "hole_x1"), V(P, "hole_y2")), (V(P, "hole_x2"), V(P, "hole_y2")),
+             (V(P, "hole_aux_x"), V(P, "hole_y1")), (V(P, "hole_aux_x"), V(P, "hole_y2"))]
+    return [box("new", "PCB_J401_carrier", "캐리어 PCB 100x79 (P3768)", 0, L, 0, W, 0, T),
+            zcyl("cut", "PCB_J401_carrier", "M2.5 구멍 Ø2.75 x6", holes, V(P, "hole_d"), -1, T + 1)]
+
+
+def _jet_module():
+    P = "jetson_j401"
+    T = V(P, "pcb_t"); mx, my, mz = V(P, "module_x0"), V(P, "module_y0"), V(P, "module_z")
+    ml, mw = V(P, "module_l"), V(P, "module_w")
+    scr = [(V(P, "module_screw_x1"), V(P, "module_screw_y")), (V(P, "module_screw_x2"), V(P, "module_screw_y"))]
+    hx0, hx1, hy0, hy1, hz0, top = V(P, "hs_x0"), V(P, "hs_x1"), V(P, "hs_y0"), V(P, "hs_y1"), V(P, "hs_z0"), V(P, "hs_top")
+    fx0, fx1, fy0, fy1 = V(P, "fan_x0"), V(P, "fan_x1"), V(P, "fan_y0"), V(P, "fan_y1")
+    fcx, fcy = (fx0 + fx1) / 2, (fy0 + fy1) / 2
+    return [zcyl("new", "METAL_module_standoff", "모듈 서포트 x2", scr, 5.0, T, mz),
+            box("new", "PCB_green_OrinNX_module", "Orin NX 모듈 PCB 69.6x45", mx, mx + ml, my, my + mw, mz, mz + 1.2),
+            box("join", "PCB_green_OrinNX_module", "모듈 윗면 부품 (높이 6.28)", mx + 8, mx + ml - 3, my + 3, my + mw - 3, mz + 1.2, mz + V(P, "module_top")),
+            box("new", "METAL_OrinNX_heatsink", "방열판 (NVIDIA 기준 외곽)", hx0, hx1, hy0, hy1, hz0, top),
+            box("cut", "METAL_OrinNX_heatsink", "팬 자리 35x35", fx0, fx1, fy0, fy1, top - 13.5, top + 1),
+            ("cut", "METAL_OrinNX_heatsink", "방열 핀 사이 홈", "z", hz0 + 4, top + 1,
+             [("r", hx0 - 1, hy0 + 1.5 + i * 3.0, fx0 - 1, hy0 + 2.7 + i * 3.0) for i in range(12)] +
+             [("r", fx1 + 1, hy0 + 1.5 + i * 3.0, hx1 + 1, hy0 + 2.7 + i * 3.0) for i in range(12)]),
+            zcyl("new", "OrinNX_fan", "송풍 팬 날개", [(fcx, fcy)], 32.0, top - 13.0, top - 0.5),
+            zcyl("cut", "OrinNX_fan", "팬 허브 둘레", [(fcx, fcy)], 14.0, top - 2.0, top)]
+
+
+def _pwr_board():
+    P = "power_pcb_v1_2"
+    L, W = V(P, "pcb_l"), V(P, "pcb_w")
+    il, iw = (L - V(P, "hole_pitch_l")) / 2, (W - V(P, "hole_pitch_w")) / 2
+    holes = [(il, iw), (L - il, iw), (il, W - iw), (L - il, W - iw)]
+    return [box("new", "PCB_green_PWR_board", "전원 PCB 95x60 (KiCad v1.2)", 0, L, 0, W, -1.6, 0),
+            zcyl("cut", "PCB_green_PWR_board", "M3 구멍", holes, V(P, "hole_d"), -3, 1)]
+
+
+FALLBACK = {"jetson_carrier_pcb_P3768_J401frame.step": _jet_carrier,
+            "jetson_module_heatsink_P3767_J401frame.step": _jet_module,
+            PWR_STEP: _pwr_board}
